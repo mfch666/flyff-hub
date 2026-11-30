@@ -46,7 +46,8 @@ def load_knowledge():
                 items.append(json.loads(f.read_text(encoding="utf-8")))
             except Exception:
                 pass
-    # 置顶项排在最前（稳定排序，组内保持原有顺序）
+    # 置顶项排在最前；同组内按 date 降序（新内容靠前）
+    items.sort(key=lambda x: x.get("date", ""), reverse=True)
     items.sort(key=lambda x: 0 if x.get("pinned") else 1)
     return items
 
@@ -90,6 +91,17 @@ body{
 .site-head nav a{padding:8px 16px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-radius:var(--radius-sm);transition:all .15s ease}
 .site-head nav a:hover{color:var(--accent);background:var(--accent-light)}
 .site-head nav a.active{color:var(--accent);font-weight:600;background:var(--accent-light)}
+/* 下拉菜单 */
+.nav-dd{position:relative}
+.nav-dd>label{padding:8px 16px;color:var(--muted);font-size:14px;font-weight:500;border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s ease;user-select:none}
+.nav-dd>label:hover{color:var(--accent);background:var(--accent-light)}
+.nav-dd.active>label{color:var(--accent);font-weight:600;background:var(--accent-light)}
+.nav-dd-list{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-hover);z-index:200;padding:6px 0}
+.nav-dd.open .nav-dd-list{display:block}
+.nav-dd-list a{display:block;padding:7px 14px;color:var(--text);text-decoration:none;font-size:13.5px;transition:all .12s}
+.nav-dd-list a:hover{background:var(--accent-light);color:var(--accent)}
+.nav-dd-list a.active{color:var(--accent);font-weight:600}
+.nav-dd-list .dd-sep{border-top:1px solid var(--line);margin:4px 0}
 main.wrap{padding-top:32px;padding-bottom:56px}
 .hero{background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 50%,#40916c 100%);border-radius:16px;padding:36px 32px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(45,106,79,.25)}
 .hero::before{content:"";position:absolute;top:-40%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);border-radius:50%}
@@ -168,8 +180,33 @@ BASE = """<!DOCTYPE html>
 {{head}}
 <main class="wrap">{{content}}</main>
 <footer class="site-foot"><div class="wrap">© {{year}} {{site_title}} · 内容聚合自 RageZone FlyFF Releases，版权归原作者所有{{qq_line}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">粤ICP备14102256号</a></div></footer>
+<script>
+document.querySelectorAll('.nav-dd label').forEach(function(l){
+  l.addEventListener('click',function(){
+    var dd=l.parentElement;
+    document.querySelectorAll('.nav-dd.open').forEach(function(o){if(o!==dd)o.classList.remove('open')});
+    dd.classList.toggle('open');
+  });
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.nav-dd'))document.querySelectorAll('.nav-dd.open').forEach(function(o){o.classList.remove('open')});
+});
+</script>
 </body>
 </html>"""
+
+
+def _nav_items():
+    """晨光飞飞 专区子项（仅用于归档页内的锚点/列表，不再渲染为下拉）"""
+    return [
+        ("blood-weapon", "嗜血武器"),
+        ("auction",      "拍卖行"),
+        ("fs15",         "FS15"),
+        ("fs16",         "FS16"),
+        ("fs17",         "FS17"),
+        ("fs19",         "FS19"),
+        ("fs22",         "FS22"),
+    ]
 
 
 def render_page(cfg, page_title, content, nav_active="", assets_path="assets/", base="root"):
@@ -178,11 +215,11 @@ def render_page(cfg, page_title, content, nav_active="", assets_path="assets/", 
 
     # 根据页面所在层级，生成正确的相对导航路径
     if base == "news":
-        home_href, news_href, know_href = "../index.html", "index.html", "../knowledge/index.html"
+        home_href, news_href, zt_href, know_href = "../index.html", "index.html", "../knowledge/zhuanti.html", "../knowledge/index.html"
     elif base == "knowledge":
-        home_href, news_href, know_href = "../index.html", "../news/index.html", "index.html"
+        home_href, news_href, zt_href, know_href = "../index.html", "../news/index.html", "zhuanti.html", "index.html"
     else:  # root
-        home_href, news_href, know_href = "index.html", "news/index.html", "knowledge/index.html"
+        home_href, news_href, zt_href, know_href = "index.html", "news/index.html", "knowledge/zhuanti.html", "knowledge/index.html"
 
     head = (
         '<header class="site-head"><div class="wrap">'
@@ -190,8 +227,9 @@ def render_page(cfg, page_title, content, nav_active="", assets_path="assets/", 
         "<nav>"
         f'<a href="{home_href}"{navcls("home")}>首页</a>'
         f'<a href="{news_href}"{navcls("news")}>新闻/发布</a>'
+        f'<a href="{zt_href}"{navcls("zhuanti")}>晨光飞飞</a>'
         f'<a href="{know_href}"{navcls("know")}>知识库</a>'
-        '<a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a>'
+        f'<a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a>'
         "</nav></div></header>"
     )
     owner = cfg.get("owner", {}) or {}
@@ -316,27 +354,31 @@ def article_page(cfg, it, kind, assets_path="assets/"):
         f"{foot}"
         "</article>"
     )
+    # 专区内的 7 篇 → 高亮「晨光飞飞」；其余 → 高亮「知识库」
+    zt_slugs = {s for s, _ in _nav_items()}
+    if kind == "news":
+        nav_key = "news"
+    else:
+        nav_key = "zhuanti" if it.get("slug") in zt_slugs else "know"
     return render_page(
         cfg, title, content,
-        "news" if kind == "news" else "know", assets_path,
+        nav_key, assets_path,
         "news" if kind == "news" else "knowledge",
     )
 
 
 def render_404(cfg):
     """生成 404 页面，包含导航栏、页脚和视觉设计"""
-    def navcfg(k):
-        return ' class="active"' if k == "home" else ""
-
-    home_href, news_href, know_href = "index.html", "news/index.html", "knowledge/index.html"
+    home_href, news_href, zt_href, know_href = "index.html", "news/index.html", "knowledge/zhuanti.html", "knowledge/index.html"
     head = (
         '<header class="site-head"><div class="wrap">'
         f'<a class="brand" href="{home_href}">{esc(cfg["site"]["title"])}</a>'
         "<nav>"
-        f'<a href="{home_href}"{navcfg("home")}>首页</a>'
-        f'<a href="{news_href}"{navcfg("news")}>新闻/发布</a>'
-        f'<a href="{know_href}"{navcfg("know")}>知识库</a>'
-        '<a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a>'
+        f'<a href="{home_href}" class="active">首页</a>'
+        f'<a href="{news_href}">新闻/发布</a>'
+        f'<a href="{zt_href}">晨光飞飞</a>'
+        f'<a href="{know_href}">知识库</a>'
+        f'<a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a>'
         "</nav></div></header>"
     )
 
@@ -402,7 +444,7 @@ def render_404(cfg):
         f'{head}\n'
         f'<main class="wrap">{content}</main>\n'
         f'{footer}\n'
-        f'<script>window.location.replace("{home_href}");</script>\n'
+        f'<script>document.querySelectorAll(".nav-dd label").forEach(function(l){{l.addEventListener("click",function(){{var d=l.parentElement;document.querySelectorAll(".nav-dd.open").forEach(function(o){{if(o!==d)o.classList.remove("open")}});d.classList.toggle("open")}})}});document.addEventListener("click",function(e){{if(!e.target.closest(".nav-dd"))document.querySelectorAll(".nav-dd.open").forEach(function(o){{o.classList.remove("open")}})}});window.location.replace("{home_href}");</script>\n'
         f'</body>\n'
         f'</html>'
     )
@@ -423,15 +465,26 @@ def build():
         + esc(cfg["site"]["subtitle"])
         + "</p></section>"
     )
-    latest = "".join(news_card(n, cfg, "news/") for n in news[:8]) or '<p class="empty">暂无新闻，运行 collect.py 采集。</p>'
-    know_list = "".join(know_card(k, "knowledge/") for k in know) or '<p class="empty">暂无知识库内容。</p>'
+    # 首页：新闻 + 知识库合并，统一按 date 降序，不分类别
+    all_items = [
+        ("news", n) for n in news
+    ] + [
+        ("know", k) for k in know
+    ]
+    all_items.sort(key=lambda x: x[1].get("date", ""), reverse=True)
+    cards = []
+    for kind, it in all_items:
+        if kind == "news":
+            cards.append(news_card(it, cfg, "news/"))
+        else:
+            cards.append(know_card(it, "knowledge/"))
+    home_cards = "".join(cards) or '<p class="empty">暂无内容。</p>'
     index_content = (
         hero
-        + '<h3 class="section-title">最新发布 / 新闻</h3>'
-        + latest
-        + '<p class="foot"><a class="ext" href="news/index.html">查看全部新闻/发布 →</a></p>'
-        + '<h3 class="section-title">知识库</h3>'
-        + know_list
+        + '<h3 class="section-title">全部内容（按时间）</h3>'
+        + home_cards
+        + '<p class="foot"><a class="ext" href="news/index.html">查看新闻/发布 →</a> · '
+        + '<a class="ext" href="knowledge/index.html">查看归档 →</a></p>'
     )
     (PUBLIC / "index.html").write_text(
         render_page(cfg, "首页", index_content, "home"), encoding="utf-8"
@@ -452,12 +505,23 @@ def build():
             article_page(cfg, n, "news", "../assets/"), encoding="utf-8"
         )
 
-    # 知识库列表页
+    # 知识库列表页（全量归档）
     know_index = '<h1>知识库</h1>' + (
         "".join(know_card(k, "") for k in know) or '<p class="empty">暂无内容。</p>'
     )
     (PUBLIC_K / "index.html").write_text(
         render_page(cfg, "知识库", know_index, "know", "../assets/", "knowledge"), encoding="utf-8"
+    )
+
+    # 晨光飞飞 专区页（只列指定 7 篇）
+    zt_slugs = [s for s, _ in _nav_items()]
+    zt_map = {k.get("slug"): k for k in know}
+    zt_items = [zt_map[s] for s in zt_slugs if s in zt_map]
+    zhuanti = '<h1>晨光飞飞 · 专区</h1><p class="excerpt" style="margin-bottom:18px">晨光飞飞自研玩法的说明文档。</p>' + (
+        "".join(know_card(k, "") for k in zt_items) or '<p class="empty">暂无内容。</p>'
+    )
+    (PUBLIC_K / "zhuanti.html").write_text(
+        render_page(cfg, "晨光飞飞", zhuanti, "zhuanti", "../assets/", "knowledge"), encoding="utf-8"
     )
 
     # 知识库详情页

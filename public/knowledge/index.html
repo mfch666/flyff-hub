@@ -40,6 +40,17 @@ body{
 .site-head nav a{padding:8px 16px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-radius:var(--radius-sm);transition:all .15s ease}
 .site-head nav a:hover{color:var(--accent);background:var(--accent-light)}
 .site-head nav a.active{color:var(--accent);font-weight:600;background:var(--accent-light)}
+/* 下拉菜单 */
+.nav-dd{position:relative}
+.nav-dd>label{padding:8px 16px;color:var(--muted);font-size:14px;font-weight:500;border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s ease;user-select:none}
+.nav-dd>label:hover{color:var(--accent);background:var(--accent-light)}
+.nav-dd.active>label{color:var(--accent);font-weight:600;background:var(--accent-light)}
+.nav-dd-list{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-hover);z-index:200;padding:6px 0}
+.nav-dd.open .nav-dd-list{display:block}
+.nav-dd-list a{display:block;padding:7px 14px;color:var(--text);text-decoration:none;font-size:13.5px;transition:all .12s}
+.nav-dd-list a:hover{background:var(--accent-light);color:var(--accent)}
+.nav-dd-list a.active{color:var(--accent);font-weight:600}
+.nav-dd-list .dd-sep{border-top:1px solid var(--line);margin:4px 0}
 main.wrap{padding-top:32px;padding-bottom:56px}
 .hero{background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 50%,#40916c 100%);border-radius:16px;padding:36px 32px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(45,106,79,.25)}
 .hero::before{content:"";position:absolute;top:-40%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);border-radius:50%}
@@ -105,35 +116,51 @@ body{animation:fadeIn .3s ease}
 </style>
 </head>
 <body>
-<header class="site-head"><div class="wrap"><a class="brand" href="../index.html">飞飞起航 知识站</a><nav><a href="../index.html">首页</a><a href="../news/index.html">新闻/发布</a><a href="index.html" class="active">知识库</a><a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a></nav></div></header>
+<header class="site-head"><div class="wrap"><a class="brand" href="../index.html">飞飞起航 知识站</a><nav><a href="../index.html">首页</a><a href="../news/index.html">新闻/发布</a><a href="zhuanti.html">晨光飞飞</a><a href="index.html" class="active">知识库</a><a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a></nav></div></header>
 <main class="wrap"><h1>知识库</h1><article class="card">
+  <div class="meta"><span class="src">技术文档</span><span class="badge pin">置顶</span></div>
+  <h2><a href="tommms-help.html">起航节点防御 · WS 转发模式说明</a></h2>
+  <p class="excerpt">起航节点防御（WS 转发模式）可隐藏真实服务器 IP、节点自动切换、抗运营商重拨、机器信任管理，并说明组件部署、整条链路与套餐档位。本文为官方公开说明。</p>
+</article><article class="card">
   <div class="meta"><span class="src">官方声明</span><span class="badge pin">置顶</span></div>
   <h2><a href="fs21.html">新飞飞工作室关于飞飞IP侵权情况的说明</a></h2>
   <p class="excerpt">网易新飞飞工作室就飞飞IP授权进展及维权情况发布的官方说明：已获GALA永久独占授权并全额支付买断费用，已对“飞飞：重逢”“飞飞：无限宇宙”提起诉讼，版号不等于解决IP授权争议。</p>
 </article><article class="card">
-  <div class="meta"><span class="src">技术文档</span><span class="badge pin">置顶</span></div>
-  <h2><a href="tommms-help.html">起航节点防御 · WS 转发模式说明</a></h2>
-  <p class="excerpt">起航节点防御（WS 转发模式）可隐藏真实服务器 IP、节点自动切换、抗运营商重拨、机器信任管理，并说明组件部署、整条链路与套餐档位。本文为官方公开说明。</p>
+  <div class="meta"><span class="src">攻略</span></div>
+  <h2><a href="blood-weapon.html">嗜血武器 玩法说明</a></h2>
+  <p class="excerpt">装备武器击杀红名玩家，刀就会嗜血。上限 10 级，每个号每天最多涨 1 点；你被玩家杀死，手上这把嗜血直接归零；满 10 级用嗜血固化剂可嗜魂 +1 并把嗜血清零，嗜魂永不掉。每级 +1% 武器攻击、−5% 打怪经验，两项全满 +20% / −100%。数值跟着武器走，交易、摆摊、仓库、邮件都丢不了。</p>
 </article><article class="card">
   <div class="meta"><span class="src">站内大厅</span></div>
   <h2><a href="auction.html">晨光拍卖行 使用说明</a></h2>
   <p class="excerpt">每天拍卖一件好东西。把不要的装备寄给拍卖行换成拍卖币，或花拍卖币把别人的东西拍走。卖：站邮筒旁寄给 0000000，花 3 枚；买：按 F11 出价，每天 22:00 截止；赢了拿货、输了退钱、没人要退回卖家；卖出的钱全额进卖家邮箱，拍卖币可找指定 NPC 换晨光商城币。</p>
 </article><article class="card">
-  <div class="meta"><span class="src">攻略</span></div>
-  <h2><a href="blood-weapon.html">嗜血武器 玩法说明</a></h2>
-  <p class="excerpt">装备武器去 PVP 击杀玩家，刀就会嗜血。每个号每 24 小时最多涨 1 点、上限 10 级；你被玩家杀死，手上这把嗜血直接归零；满 10 级用嗜血固化剂可嗜魂 +1 并把嗜血清零，嗜魂永不掉。每级 +1% 武器攻击、−5% 打怪经验，两项全满 +20% / −100%。数值跟着武器走，交易、摆摊、仓库、邮件都丢不了。</p>
-</article><article class="card">
-  <div class="meta"><span class="src">职业</span></div>
-  <h2><a href="classes.html">Flyff 职业一览（8 大职业）</a></h2>
-  <p class="excerpt">从初心者到三转，Flyff 共有 8 个二转职业，定位覆盖近战、法术、辅助与控场。</p>
-</article><article class="card">
-  <div class="meta"><span class="src">入门</span></div>
-  <h2><a href="flyff-intro.html">什么是 Flyff / Flyff Universe</a></h2>
-  <p class="excerpt">Flyff（Fly for Fun）是经典飞行 MMORPG；Flyff Universe 是官方跨平台重制版，浏览器即可游玩。</p>
+  <div class="meta"><span class="src">官方动态</span></div>
+  <h2><a href="fs22.html">晨光飞飞采用 VS2026 重编游戏客户端</a></h2>
+  <p class="excerpt">2013 年 2 月创服至今，晨光已走过 13 年，被造谣、被诋毁，却始终没倒下，一直在更新迭代。本次基于 Visual Studio 2026 重新编译整套客户端，适配新电脑与新设备，运行效率与稳定性同步提升。</p>
 </article><article class="card">
   <div class="meta"><span class="src">产品发布</span></div>
-  <h2><a href="fs1.html">飞飞起航塔罗牌[学习版]-新站首贴</a></h2>
-  <p class="excerpt">经过风风雨雨的的飞飞起航在 2022年1月18号早上被告知数据永久冻结 &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;起航贴子 违反了《互联网信息服务管理办法》第十五条规定 嗯，是时候放下了</p>
+  <h2><a href="fs20.html">飞飞微信直充到帐简易版</a></h2>
+  <p class="excerpt">工具去中心化。所有资金流直接在自己的帐号内 起航只负责调起数据解码数据并实现充值 1.GM提供自己的微信收款码 2.用户扫完码， 在备注那里 填入游戏的角色ID 【有些端用帐号】 3.输入自己想充值的数量，付款即可完成操作 GM端 下载简易</p>
+</article><article class="card">
+  <div class="meta"><span class="src">站内大厅</span></div>
+  <h2><a href="fs19.html">克拉岛</a></h2>
+  <p class="excerpt">强化的克拉岛,在里面可以突破80大关,可摆脱上限宿命 岛内刷新77-85级的怪物，在里面可以产出相应的武器装备 岛内与大陆隔绝,不产垃圾[战栗,材料,药品,金币]，只产出： 1.通常武器装备[77+] 2.强化炼金药[初,中,高级] 3.产</p>
+</article><article class="card">
+  <div class="meta"><span class="src">产品发布</span></div>
+  <h2><a href="fs18.html">飞飞通用无限多开器【pak端】</a></h2>
+  <p class="excerpt">1. 把多开器放到游戏客户端里 2. 启动一个您需要多开的飞飞客户端 3. 双击多开器，即可无限启动飞飞客户端，突破多开限制 网盘下载 &amp;nbsp; &amp;nbsp;提取密码:&amp;nbsp; flyff 下载连接</p>
+</article><article class="card">
+  <div class="meta"><span class="src">站内大厅</span></div>
+  <h2><a href="fs17.html">帐号系统对接教程</a></h2>
+  <p class="excerpt">为保障帐号的有效性及安全性，杜绝没必要的帐号纠纷 接入由起航开发的帐号系统，一站式管理个人帐号 在原来的帐号管理里 1，用安全码【 找回密码 】--&amp;gt;新密码发到邮箱 2，收到密码后马上去游戏里修改密码 [ 10分钟内 ][备注：10分</p>
+</article><article class="card">
+  <div class="meta"><span class="src">站内大厅</span></div>
+  <h2><a href="fs16.html">晨光飞飞更新日志</a></h2>
+  <p class="excerpt">[20261123] 增加拍卖行,玩家把物品交到拍卖行 [20261121] NPC 脚本全权接管和兑换系统 [20261119] 高分辨率支持和高帧率支持[77fps] [20261117] 飞行器强化光效与免吟唱 [20261116] 服务端稳定运行，并且 NPC 对话可编程 [20261114] 新端上线,处理新端上线的稳定性问题</p>
+</article><article class="card">
+  <div class="meta"><span class="src">站内大厅</span></div>
+  <h2><a href="fs15.html">晨光暑假计划</a></h2>
+  <p class="excerpt">十年晨光 十年坚挺 不删档不转档下坚守十个年头 实属不易 创服难 守服更难 小小晨光也经历了各式各样的蹉跎 感谢十年来的支持，我仍坚挺着，只要有人上去 我坚决不关服 十年了,我做到了，这一点我秒杀飞飞所有服 晨光从不宣传,从不广告,到今天仍</p>
 </article><article class="card">
   <div class="meta"><span class="src">求助中心</span></div>
   <h2><a href="fs10.html">飞飞关闭某个替身的离线商店</a></h2>
@@ -143,46 +170,6 @@ body{animation:fadeIn .3s ease}
   <h2><a href="fs11.html">飞飞强改帐号脚本</a></h2>
   <p class="excerpt">SET&amp;nbsp;NOCOUNT&amp;nbsp;ON DECLARE&amp;nbsp;@iaccount&amp;nbsp;varchar(32); DECLARE&amp;nbsp;@oaccount&amp;nbsp;varchar(32); SET&amp;nbsp;@iac</p>
 </article><article class="card">
-  <div class="meta"><span class="src">站内大厅</span></div>
-  <h2><a href="fs15.html">晨光暑假计划</a></h2>
-  <p class="excerpt">十年晨光 十年坚挺 不删档不转档下坚守十个年头 实属不易 创服难 守服更难 小小晨光也经历了各式各样的蹉跎 感谢十年来的支持，我仍坚挺着，只要有人上去 我坚决不关服 十年了,我做到了，这一点我秒杀飞飞所有服 晨光从不宣传,从不广告,到今天仍</p>
-</article><article class="card">
-  <div class="meta"><span class="src">站内大厅</span></div>
-  <h2><a href="fs16.html">晨光飞飞更新日志</a></h2>
-  <p class="excerpt">[20261123] 增加拍卖行,玩家把物品交到拍卖行 [20261121] NPC 脚本全权接管和兑换系统 [20261119] 高分辨率支持和高帧率支持[77fps] [20261117] 飞行器强化光效与免吟唱 [20261116] 服务端稳定运行，并且 NPC 对话可编程 [20261114] 新端上线,处理新端上线的稳定性问题</p>
-</article><article class="card">
-  <div class="meta"><span class="src">站内大厅</span></div>
-  <h2><a href="fs17.html">帐号系统对接教程</a></h2>
-  <p class="excerpt">为保障帐号的有效性及安全性，杜绝没必要的帐号纠纷 接入由起航开发的帐号系统，一站式管理个人帐号 在原来的帐号管理里 1，用安全码【 找回密码 】--&amp;gt;新密码发到邮箱 2，收到密码后马上去游戏里修改密码 [ 10分钟内 ][备注：10分</p>
-</article><article class="card">
-  <div class="meta"><span class="src">产品发布</span></div>
-  <h2><a href="fs18.html">飞飞通用无限多开器【pak端】</a></h2>
-  <p class="excerpt">1. 把多开器放到游戏客户端里 2. 启动一个您需要多开的飞飞客户端 3. 双击多开器，即可无限启动飞飞客户端，突破多开限制 网盘下载 &amp;nbsp; &amp;nbsp;提取密码:&amp;nbsp; flyff 下载连接</p>
-</article><article class="card">
-  <div class="meta"><span class="src">站内大厅</span></div>
-  <h2><a href="fs19.html">克拉岛</a></h2>
-  <p class="excerpt">强化的克拉岛,在里面可以突破80大关,可摆脱上限宿命 岛内刷新77-85级的怪物，在里面可以产出相应的武器装备 岛内与大陆隔绝,不产垃圾[战栗,材料,药品,金币]，只产出： 1.通常武器装备[77+] 2.强化炼金药[初,中,高级] 3.产</p>
-</article><article class="card">
-  <div class="meta"><span class="src">产品发布</span></div>
-  <h2><a href="fs20.html">飞飞微信直充到帐简易版</a></h2>
-  <p class="excerpt">工具去中心化。所有资金流直接在自己的帐号内 起航只负责调起数据解码数据并实现充值 1.GM提供自己的微信收款码 2.用户扫完码， 在备注那里 填入游戏的角色ID 【有些端用帐号】 3.输入自己想充值的数量，付款即可完成操作 GM端 下载简易</p>
-</article><article class="card">
-  <div class="meta"><span class="src">官方动态</span></div>
-  <h2><a href="fs22.html">晨光飞飞采用 VS2026 重编游戏客户端</a></h2>
-  <p class="excerpt">2013 年 2 月创服至今，晨光已走过 13 年，被造谣、被诋毁，却始终没倒下，一直在更新迭代。本次基于 Visual Studio 2026 重新编译整套客户端，适配新电脑与新设备，运行效率与稳定性同步提升。</p>
-</article><article class="card">
-  <div class="meta"><span class="src">产品发布</span></div>
-  <h2><a href="fs3.html">飞飞登陆器生成器1.0.4[pak]</a></h2>
-  <p class="excerpt">直接生成【pak】端登陆器 支持自定义更新地址 服名 服务器IP及公告 「Pak登陆器生成器.exe」https://www.aliyundrive.com/s/wqe4wLS1zYG 提取码: 2022&amp;nbsp;</p>
-</article><article class="card">
-  <div class="meta"><span class="src">站内大厅</span></div>
-  <h2><a href="fs4.html">帐号生成脚本</a></h2>
-  <p class="excerpt">DECLARE&amp;nbsp;@RC&amp;nbsp;int DECLARE&amp;nbsp;@account&amp;nbsp;varchar(32) DECLARE&amp;nbsp;@pw&amp;nbsp;varchar(32) DECLARE&amp;nbsp;@safecod</p>
-</article><article class="card">
-  <div class="meta"><span class="src">站内大厅</span></div>
-  <h2><a href="fs5.html">飞飞108单机学习版本安装保姆级教程</a></h2>
-  <p class="excerpt">【腾讯文档】飞飞108单机学习版本安装保姆级教程 https://docs.qq.com/sheet/DUHpGckVtZFlWV1lO 本教程由起航飞飞群成员&amp;nbsp; @宝(178002976) 倾情制作 感谢他为飞飞的付出</p>
-</article><article class="card">
   <div class="meta"><span class="src">求助中心</span></div>
   <h2><a href="fs8.html">飞飞清理日志库脚本</a></h2>
   <p class="excerpt">use&amp;nbsp;LOGGING_01_DBF GO truncate&amp;nbsp;table&amp;nbsp;[CHARACTER_TBL] truncate&amp;nbsp;table&amp;nbsp;[LOG_BILLING_ITEM_TBL] trun</p>
@@ -191,10 +178,46 @@ body{animation:fadeIn .3s ease}
   <h2><a href="fs9.html">飞飞清理邮件脚本</a></h2>
   <p class="excerpt">use&amp;nbsp;CHARACTER_01_DBF truncate&amp;nbsp;table&amp;nbsp;[MAIL_TBL] 一键清理，清理之前考虑清楚，毕竟还有一些未被提取的邮件 当然还有安全清理的 use&amp;nbsp;CHARACTER_0</p>
 </article><article class="card">
+  <div class="meta"><span class="src">站内大厅</span></div>
+  <h2><a href="fs5.html">飞飞108单机学习版本安装保姆级教程</a></h2>
+  <p class="excerpt">【腾讯文档】飞飞108单机学习版本安装保姆级教程 https://docs.qq.com/sheet/DUHpGckVtZFlWV1lO 本教程由起航飞飞群成员&amp;nbsp; @宝(178002976) 倾情制作 感谢他为飞飞的付出</p>
+</article><article class="card">
+  <div class="meta"><span class="src">站内大厅</span></div>
+  <h2><a href="fs4.html">帐号生成脚本</a></h2>
+  <p class="excerpt">DECLARE&amp;nbsp;@RC&amp;nbsp;int DECLARE&amp;nbsp;@account&amp;nbsp;varchar(32) DECLARE&amp;nbsp;@pw&amp;nbsp;varchar(32) DECLARE&amp;nbsp;@safecod</p>
+</article><article class="card">
+  <div class="meta"><span class="src">产品发布</span></div>
+  <h2><a href="fs1.html">飞飞起航塔罗牌[学习版]-新站首贴</a></h2>
+  <p class="excerpt">经过风风雨雨的的飞飞起航在 2022年1月18号早上被告知数据永久冻结 &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;起航贴子 违反了《互联网信息服务管理办法》第十五条规定 嗯，是时候放下了</p>
+</article><article class="card">
+  <div class="meta"><span class="src">产品发布</span></div>
+  <h2><a href="fs3.html">飞飞登陆器生成器1.0.4[pak]</a></h2>
+  <p class="excerpt">直接生成【pak】端登陆器 支持自定义更新地址 服名 服务器IP及公告 「Pak登陆器生成器.exe」https://www.aliyundrive.com/s/wqe4wLS1zYG 提取码: 2022&amp;nbsp;</p>
+</article><article class="card">
+  <div class="meta"><span class="src">职业</span></div>
+  <h2><a href="classes.html">Flyff 职业一览（8 大职业）</a></h2>
+  <p class="excerpt">从初心者到三转，Flyff 共有 8 个二转职业，定位覆盖近战、法术、辅助与控场。</p>
+</article><article class="card">
+  <div class="meta"><span class="src">入门</span></div>
+  <h2><a href="flyff-intro.html">什么是 Flyff / Flyff Universe</a></h2>
+  <p class="excerpt">Flyff（Fly for Fun）是经典飞行 MMORPG；Flyff Universe 是官方跨平台重制版，浏览器即可游玩。</p>
+</article><article class="card">
   <div class="meta"><span class="src">攻略</span></div>
   <h2><a href="leveling.html">新手升级路线速览</a></h2>
   <p class="excerpt">从初心者到 Flyff Universe 的 1.5 版本，给出一条稳妥的练级与资源积累路线。</p>
 </article></main>
 <footer class="site-foot"><div class="wrap">© 2026 飞飞起航 知识站 · 内容聚合自 RageZone FlyFF Releases，版权归原作者所有<div class="qq-line"><span class="qq-trigger">如有任何技术需求或者服务需要，请联系站长<span class="qq-popup"><img class="qq-qr-img" src="../assets/20260818021754_31_511.png" alt="站长 QQ 二维码（镍仔杭）"><span class="qr-tip">手机扫一扫，添加站长 QQ：225314824（镍仔杭）</span></span></span></div> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">粤ICP备14102256号</a></div></footer>
+<script>
+document.querySelectorAll('.nav-dd label').forEach(function(l){
+  l.addEventListener('click',function(){
+    var dd=l.parentElement;
+    document.querySelectorAll('.nav-dd.open').forEach(function(o){if(o!==dd)o.classList.remove('open')});
+    dd.classList.toggle('open');
+  });
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.nav-dd'))document.querySelectorAll('.nav-dd.open').forEach(function(o){o.classList.remove('open')});
+});
+</script>
 </body>
 </html>

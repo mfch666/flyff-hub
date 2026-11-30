@@ -40,6 +40,17 @@ body{
 .site-head nav a{padding:8px 16px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-radius:var(--radius-sm);transition:all .15s ease}
 .site-head nav a:hover{color:var(--accent);background:var(--accent-light)}
 .site-head nav a.active{color:var(--accent);font-weight:600;background:var(--accent-light)}
+/* 下拉菜单 */
+.nav-dd{position:relative}
+.nav-dd>label{padding:8px 16px;color:var(--muted);font-size:14px;font-weight:500;border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s ease;user-select:none}
+.nav-dd>label:hover{color:var(--accent);background:var(--accent-light)}
+.nav-dd.active>label{color:var(--accent);font-weight:600;background:var(--accent-light)}
+.nav-dd-list{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-hover);z-index:200;padding:6px 0}
+.nav-dd.open .nav-dd-list{display:block}
+.nav-dd-list a{display:block;padding:7px 14px;color:var(--text);text-decoration:none;font-size:13.5px;transition:all .12s}
+.nav-dd-list a:hover{background:var(--accent-light);color:var(--accent)}
+.nav-dd-list a.active{color:var(--accent);font-weight:600}
+.nav-dd-list .dd-sep{border-top:1px solid var(--line);margin:4px 0}
 main.wrap{padding-top:32px;padding-bottom:56px}
 .hero{background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 50%,#40916c 100%);border-radius:16px;padding:36px 32px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(45,106,79,.25)}
 .hero::before{content:"";position:absolute;top:-40%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);border-radius:50%}
@@ -105,8 +116,20 @@ body{animation:fadeIn .3s ease}
 </style>
 </head>
 <body>
-<header class="site-head"><div class="wrap"><a class="brand" href="../index.html">飞飞起航 知识站</a><nav><a href="../index.html">首页</a><a href="../news/index.html">新闻/发布</a><a href="index.html" class="active">知识库</a><a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a></nav></div></header>
+<header class="site-head"><div class="wrap"><a class="brand" href="../index.html">飞飞起航 知识站</a><nav><a href="../index.html">首页</a><a href="../news/index.html">新闻/发布</a><a href="zhuanti.html" class="active">晨光飞飞</a><a href="index.html">知识库</a><a href="https://gflyff.tommms.com" target="_blank" rel="noopener">起航/晨光</a></nav></div></header>
 <main class="wrap"><a class="back" href="index.html">← 返回知识库</a><article class="article"><h1>晨光拍卖行 使用说明</h1><div class="meta"><span class="date">2026-11-24</span><span class="src">起航飞飞</span><span class="author">admin888</span></div><div class="article-body"><p>每天拍卖一件好东西。</p><p>你可以把不要的装备扔进去，也可以花拍卖币把别人的东西拍走。</p><h2>一、先准备好拍卖币</h2><p>拍卖行只认一种钱，叫「拍卖币」。</p><p>没有拍卖币，既不能卖东西，也不能买东西。</p><h2>二、怎么卖东西（把装备换成拍卖币）</h2><p>第 1 步　先看看背包里有没有拍卖币。<br>卖一件东西要花 3 枚拍卖币（上架费）。</p><p>第 2 步　走到邮筒旁边。<br>一定要站在邮筒跟前，离远了寄不出去。</p><p>第 3 步　打开邮件，写信。<br>收件人那一栏，填 7 个零：<strong>0000000</strong>。<br>然后把要卖的装备拖进附件格。</p><p>第 4 步　点发送。<br>东西就交给拍卖行了，同时扣掉 3 枚拍卖币。</p><ul><li>寄出去以后，东西马上进入排队。排队期间你看不到它，这是正常的，到它上场那天才会出现在拍卖行里。</li><li>每天只拍卖 1 件。大家寄的东西按先后顺序排队，一天轮一件。</li></ul><h2>三、怎么买东西（花拍卖币把东西拍走）</h2><p>第 1 步　按 <strong>F11</strong> 打开拍卖行窗口。里面会显示今天拍的是什么。</p><p>第 2 步　在输入框里填你愿意出的拍卖币数量。<br>也可以直接点「加价」，一次加 1 枚。</p><p>第 3 步　点「确定」出价。<br>出价成功，拍卖币会当场从你背包扣掉。</p><ul><li>出价必须比当前最高价高，否则出不了。</li><li>中途被别人超过了怎么办？再出一次更高的价就行。</li><li>每天 22:00 截止。</li></ul><h2>四、东西最后归谁</h2><ul><li>22:00　截止，不能再出价</li><li>22:10　公布结果，东西用邮件发出去</li><li>22:30　开始下一场</li></ul><ul><li>你拍中了 > 东西直接寄到你邮箱，去取就行。</li><li>你拍输了 > 你出的拍卖币原数退回邮箱，一分不少。</li><li>没人出价 > 卖家的东西原样退回邮箱。</li></ul><h2>五、卖东西的钱什么时候到账</h2><p>东西被人拍走以后，中标者付了多少拍卖币，就全额打给卖家。</p><p>这笔钱会和成交通知一起寄到你的邮箱，去邮箱领取。</p><p>（系统不收手续费，拍出多少给多少。）</p><h2>六、几句话记住全部</h2><ul><li>拍卖币是拍卖行唯一的钱</li><li>卖：站在邮筒旁，寄给 0000000，花 3 枚</li><li>买：按 F11，出价，22:00 截止</li><li>每天只拍 1 件，排队等</li><li>赢了拿货，输了退钱，没人要退回卖家</li><li>卖出的钱全额进卖家邮箱</li><li>拍卖币最终仍然是原价的方式在指定的 NPC 更换成晨光商城币</li></ul></div></article></main>
 <footer class="site-foot"><div class="wrap">© 2026 飞飞起航 知识站 · 内容聚合自 RageZone FlyFF Releases，版权归原作者所有<div class="qq-line"><span class="qq-trigger">如有任何技术需求或者服务需要，请联系站长<span class="qq-popup"><img class="qq-qr-img" src="../assets/20260818021754_31_511.png" alt="站长 QQ 二维码（镍仔杭）"><span class="qr-tip">手机扫一扫，添加站长 QQ：225314824（镍仔杭）</span></span></span></div> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">粤ICP备14102256号</a></div></footer>
+<script>
+document.querySelectorAll('.nav-dd label').forEach(function(l){
+  l.addEventListener('click',function(){
+    var dd=l.parentElement;
+    document.querySelectorAll('.nav-dd.open').forEach(function(o){if(o!==dd)o.classList.remove('open')});
+    dd.classList.toggle('open');
+  });
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.nav-dd'))document.querySelectorAll('.nav-dd.open').forEach(function(o){o.classList.remove('open')});
+});
+</script>
 </body>
 </html>
