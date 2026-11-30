@@ -369,7 +369,8 @@ def article_page(cfg, it, kind, assets_path="assets/"):
 
 def render_404(cfg):
     """生成 404 页面，包含导航栏、页脚和视觉设计"""
-    home_href, news_href, zt_href, know_href = "index.html", "news/index.html", "knowledge/zhuanti.html", "knowledge/index.html"
+    # 404 可能在任意子目录被触发，一律用站根绝对路径，避免相对路径解析错位
+    home_href, news_href, zt_href, know_href = "/index.html", "/news/index.html", "/knowledge/zhuanti.html", "/knowledge/index.html"
     head = (
         '<header class="site-head"><div class="wrap">'
         f'<a class="brand" href="{home_href}">{esc(cfg["site"]["title"])}</a>'
@@ -392,7 +393,7 @@ def render_404(cfg):
         if qr:
             qr_html = (
                 f'<span class="qq-popup">'
-                f'<img class="qq-qr-img" src="assets/{esc(qr)}" '
+                f'<img class="qq-qr-img" src="/assets/{esc(qr)}" '
                 f'alt="站长 QQ 二维码（{esc(qqname or qq)}）">'
                 f'<span class="qr-tip">手机扫一扫，添加站长 QQ：{esc(qq)}'
                 + (f"（{esc(qqname)}）" if qqname else "")
