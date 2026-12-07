@@ -1,0 +1,16 @@
+{
+  "title": "FlyRO - Cross-platform rewrite (Native deployment to Linux servers + Web client) - [Clean Base]",
+  "url": "https://forum.ragezone.com/threads/flyro-cross-platform-rewrite-native-deployment-to-linux-servers-web-client-clean-base.1280028/",
+  "date": "2026-12-05",
+  "source": "RageZone FlyFF Releases",
+  "author": "samuiyone1",
+  "comments": 0,
+  "category": "release",
+  "excerpt": "FlyRO - Cross-platform rewrite (Native deployment to Linux servers + Web client) - [Clean Base] \n\nThis is my dream project that I ended up abandoning. I kept the v18 game logic and data and rebuilt everything underneath it...\n\nRead more",
+  "body_html": "<div class=\"bbWrapper\"><span style=\"font-size: 22px\"><b>FlyRO - Cross-platform rewrite (Native deployment to Linux servers + Web client) - [Clean Base] </b></span><br />\n<br />\nThis is my dream project that I ended up abandoning. I kept the v18 game logic and data and rebuilt everything underneath it...<br />\n<br />\n<a href=\"https://forum.ragezone.com/threads/flyro-cross-platform-rewrite-native-deployment-to-linux-servers-web-client-clean-base.1280028/\" class=\"link link--internal\">Read more</a></div>",
+  "title_zh": "FlyRO - 跨平台重写（原生部署到 Linux 服务器 + Web 客户端）- [Clean Base]",
+  "excerpt_zh": "作者称这是他梦想中的项目，最终放弃。保留了 v18 的游戏逻辑与数据，将底层全部重写。",
+  "summary_zh": "samuiyone1 发布 FlyRO，一个跨平台重写的 FlyFF 项目（Clean Base），保留 v18 游戏逻辑与数据，底层全部重建，支持原生部署到 Linux 服务器，并附 Web 客户端。作者坦言这是他梦想中的项目但已放弃，现以 Clean Base 形式开放。",
+  "needs_translation": false,
+  "slug": "1280028"
+}

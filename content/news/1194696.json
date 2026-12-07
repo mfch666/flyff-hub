@@ -1,0 +1,16 @@
+{
+  "title": "Resurgence Flyff Source/Resource",
+  "url": "https://forum.ragezone.com/threads/resurgence-flyff-source-resource.1194696/",
+  "date": "2026-12-06",
+  "source": "RageZone FlyFF Releases",
+  "author": "Miksik",
+  "comments": 23,
+  "category": "release",
+  "excerpt": "These files are sold by alot of people and is now being released to the public. \n\nThe files does not work and is intended as a pure snippet files.\n\nCredit:\niPlus for releaseing on discord.\n\nServerCommon:\n\n\t\n\t\n\t\n\t\n\n\t\n\n\t\n\n\t\n\n\n\n\n\t\n\t\tCode:\n\t\n\t\n",
+  "body_html": "<div class=\"bbWrapper\">These files are sold by alot of people and is now being released to the public. <br />\n<br />\nThe files does not work and is intended as a pure snippet files.<br />\n<br />\nCredit:<br />\niPlus for releaseing on discord.<br />\n<br />\nServerCommon:<br />\n\n\t\n\t\n\t\n\t\n\n\t\n\n\t\n\n\t\n\n\n\n<div class=\"bbCodeBlock bbCodeBlock--screenLimited bbCodeBlock--code\">\n\t<div class=\"bbCodeBlock-title\">\n\t\tCode:\n\t</div>\n\t<div class=\"bbCodeBlock-content\" dir=\"ltr\">\n\t\t<pre class=\"bbCodeCode\" dir=\"ltr\" data-xf-init=\"ozzmodz-cbhj-code-block\" data-lang=\"\"><code>#ifndef    __SERVER_COMMON_H__\n#define...</code></pre>\n\t</div>\n</div><br />\n<a href=\"https://forum.ragezone.com/threads/resurgence-flyff-source-resource.1194696/\" class=\"link link--internal\">Read more</a></div>",
+  "title_zh": "Resurgence Flyff 源码/资源",
+  "excerpt_zh": "这些文件此前被多人售卖，现向公众发布。文件本身不可直接运行，仅作为纯代码片段用途。致谢：iPlus 在 Discord 首发。",
+  "summary_zh": "Miksik 发布 Resurgence Flyff 的源码与资源文件。原文件被大量倒卖，现以纯片段（snippet）形式开放给公众，不能直接运行。致谢 iPlus 在 Discord 首发。正文含 ServerCommon 头文件代码示例。",
+  "needs_translation": false,
+  "slug": "1194696"
+}
