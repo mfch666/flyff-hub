@@ -1,0 +1,16 @@
+{
+  "title": "[Release] Automated Top-Ups for Flyff — v0.1.0 Preview",
+  "url": "https://forum.ragezone.com/threads/release-automated-top-ups-for-flyff-%E2%80%94-v0-1-0-preview.1280525/",
+  "date": "2026-12-11",
+  "source": "RageZone FlyFF Releases",
+  "author": "RagnaWarlord67",
+  "comments": 0,
+  "category": "release",
+  "excerpt": "I built a standalone Flyff donation page for operators who want to accept GCash and Maya top-ups. Players select a package and enter the game account they want to credit. Once QuickPayPH confirms a live payment, the page's backend adds credits to...",
+  "body_html": "<div class=\"bbWrapper\">I built a standalone Flyff donation page for operators who want to accept GCash and Maya top-ups. Players select a package and enter the game account they want to credit. Once QuickPayPH confirms a live payment, the page's backend adds credits to...<br />\n<br />\n<a href=\"https://forum.ragezone.com/threads/release-automated-top-ups-for-flyff-%E2%80%94-v0-1-0-preview.1280525/\" class=\"link link--internal\">Read more</a></div>",
+  "title_zh": "[发布] Flyff 自动充值系统 v0.1.0 预览版",
+  "excerpt_zh": "RagnaWarlord67 发布了一套独立的 Flyff 充值页面，支持 GCash 和 Maya 支付，玩家选择套餐并输入游戏账号即可自动充值。",
+  "summary_zh": "RagnaWarlord67 发布 Flyff 自动充值系统 v0.1.0 预览版——独立捐赠页面，支持菲律宾 GCash 和 Maya 电子钱包，玩家选择套餐、输入游戏账号后，QuickPayPH 确认支付成功即自动将积分加到对应游戏账号。",
+  "needs_translation": false,
+  "slug": "1280525"
+}

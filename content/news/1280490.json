@@ -1,0 +1,16 @@
+{
+  "title": "FlyFF v15 Website Registration",
+  "url": "https://forum.ragezone.com/threads/flyff-v15-website-registration.1280490/",
+  "date": "2026-12-11",
+  "source": "RageZone FlyFF Releases",
+  "author": "Flash X",
+  "comments": 2,
+  "category": "release",
+  "excerpt": "Been a longtime RageZone I miss the FlyFF Community here! Thought id release this for anyone who needs it. Its a simple FlyFF v15 Registration Form coded in Python instructions on how to setup are in the ReadMe enjoy!",
+  "body_html": "<div class=\"bbWrapper\">Been a longtime RageZone I miss the FlyFF Community here! Thought id release this for anyone who needs it. Its a simple FlyFF v15 Registration Form coded in Python instructions on how to setup are in the ReadMe enjoy!<br />\n<br />\n<img src=\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='795' height='791' viewBox%3D'0 0 795 791'%2F%3E\" data-src=\"https://forum.ragezone.com/attachments/screenshot-2026-12-10-215945-webp.321598/\"\n\t\t\tclass=\"bbImage  lazyload\"\n\t\t\tstyle=\"width: 797px\"\n\t\t\talt=\"Screenshot 2026-12-10 215945 - FlyFF v15 Website Registration - RaGEZONE Forums\"\n\t\t\ttitle=\"Screenshot 2026-12-10 215945 - FlyFF v15 Website Registration - RaGEZONE Forums\"\n\t\t\twidth=\"795\" height=\"791\"  />\n\n<noscript><img src=\"https://forum.ragezone.com/attachments/screenshot-2026-12-10-215945-webp.321598/\"\n\t\t\tclass=\"bbImage \"\n\t\t\tstyle=\"width: 797px\"\n\t\t\talt=\"Screenshot 2026-12-10 215945 - FlyFF v15 Website Registration - RaGEZONE Forums\"\n\t\t\ttitle=\"Screenshot 2026-12-10 215945 - FlyFF v15 Website Registration - RaGEZONE Forums\"\n\t\t\twidth=\"795\" height=\"791\"  /></noscript></div>",
+  "title_zh": "FlyFF v15 网站注册表单",
+  "excerpt_zh": "RageZone 老用户 Flash X 回归，发布了一套用 Python 写的 FlyFF v15 注册表单，附完整 setup 说明。",
+  "summary_zh": "Flash X（RageZone 老用户）发布了一套 FlyFF v15 的网站注册表单，用 Python 编写，包含 setup 说明文档，供私服运营者搭建玩家注册页面使用。",
+  "needs_translation": false,
+  "slug": "1280490"
+}

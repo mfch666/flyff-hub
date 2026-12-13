@@ -199,6 +199,7 @@ document.addEventListener('click',function(e){
 def _nav_items():
     """晨光飞飞 专区子项（仅用于归档页内的锚点/列表，不再渲染为下拉）"""
     return [
+        ("giftbox-c-xbox01", "幸运魔法盲盒"),
         ("blood-weapon", "嗜血武器"),
         ("auction",      "拍卖行"),
         ("fs15",         "FS15"),
