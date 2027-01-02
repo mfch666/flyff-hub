@@ -201,6 +201,7 @@ def _nav_items():
     return [
         ("giftbox-c-xbox01", "幸运魔法盲盒"),
         ("blood-weapon", "嗜血武器"),
+        ("weapon-swap",  "武器置换"),
         ("auction",      "拍卖行"),
         ("fs15",         "FS15"),
         ("fs16",         "FS16"),
